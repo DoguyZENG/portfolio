@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  PORTFOLIO DE DOGUY ZENG KOUEREY
+  ---------------------------------------------------------------------
+  Structure du projet :
+    index.html            -> ce fichier : le contenu et la structure
+    css/style.css         -> le design (couleurs, mise en page, animations)
+    js/main.js            -> les interactions (menu, filtres, compteurs...)
+    assets/images/        -> la photo (photo.jpg)
+    assets/documents/     -> le CV en PDF (le mémoire sera ajouté après la soutenance)
+
+  Pour modifier le site : changez le texte directement dans ce fichier.
+  Chaque section est repérée par un grand commentaire comme celui-ci.
+  =====================================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doguy ZENG KOUEREY – Portfolio</title>
+<meta name="description" content="Portfolio de Doguy Brahane ZENG KOUEREY, étudiant en Ingénierie de Conception en instance de soutenance et formateur en bureautique (IAI), Libreville.">
+<!-- Icône de l’onglet du navigateur (un emoji ordinateur) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Feuille de style principale (le design du site) -->
+<link rel="stylesheet" href="css/style.css">
+<!-- Sans JavaScript, on n'affiche pas l'écran de chargement (il ne disparaîtrait jamais) -->
+<noscript><style>#loader{display:none}</style></noscript>
+<!-- Précharge la photo dès le début pour qu'elle s'affiche plus vite sur une connexion lente -->
+<link rel="preload" as="image" href="assets/images/photo.jpg">
+</head>
+<body>
+<!--
+  ÉCRAN DE CHARGEMENT : affiché au départ, il disparaît tout seul quand la page est prête
+  (voir js/main.js). Une sécurité CSS le retire aussi après 6 secondes au maximum.
+-->
+<div id="loader" aria-hidden="true"><div class="ld-logo">ZD</div><div class="ld-bar"><i></i></div></div>
+<!-- ICÔNES : bibliothèque d’icônes SVG invisible. Chaque icône est appelée plus bas avec <use href="#i-nom"/>. Pour en ajouter une, créez un <symbol id="i-nom"> ici. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6"/><path d="m2 10 10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m15.5 12.9 1.5 9.1-5-3-5 3 1.5-9.1"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
+<symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r=".8"/><circle cx="15.5" cy="8.5" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="8.5" cy="15.5" r=".8"/><circle cx="15.5" cy="15.5" r=".8"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+</defs></svg>
+<!-- Barre de progression colorée en haut de l’écran (pilotée par main.js) -->
+<div id="progress"></div>
+
+<!-- EN-TÊTE : logo, menu de navigation, bouton de thème et bouton hamburger (mobile) -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#accueil"><b>ZD</b>Doguy ZENG</a>
+    <!-- Menu : chaque lien mène à une section grâce à son identifiant (#apropos, #parcours...) -->
+<nav id="nav" aria-label="Navigation principale">
+      <a href="#apropos">À propos</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#soutenance">Soutenance</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="ibtn" id="theme" type="button" aria-label="Changer de thème"><svg class="i"><use href="#i-moon"/></svg></button>
+    <button class="ibtn" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<!-- CONTENU PRINCIPAL -->
+<main id="accueil">
+<!-- SECTION ACCUEIL : nom, texte qui s’écrit, boutons, réseaux et photo -->
+<section class="hero">
+  <!-- Formes colorées animées en arrière-plan (décor uniquement) -->
+<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  <div class="wrap grid">
+    <div>
+      <span class="hello" data-r style="--d:.05s"><i class="dot"></i>Soutenance à venir · IAI Libreville</span>
+      <h1 data-r style="--d:.15s">ZENG KOUEREY <span>Doguy Brahane</span></h1>
+      <!-- Ligne qui s’écrit toute seule : les phrases se modifient dans js/main.js (variable « roles ») -->
+<div class="typed" id="typed" aria-live="polite" data-r style="--d:.25s"></div>
+      <p class="role" data-r style="--d:.35s">Étudiant en Ingénierie de Conception en instance de soutenance et Formateur en Bureautique (IAI), Libreville.</p>
+      <div class="btns" data-r style="--d:.45s">
+        <a class="btn main" href="#projets">Voir mes projets <svg class="i"><use href="#i-arrow"/></svg></a>
+        <!-- Bouton CV : le fichier doit se trouver dans assets/documents/ avec exactement ce nom -->
+<a class="btn" href="assets/documents/CV_ZENG_KOUEREY_Doguy.pdf" download><svg class="i"><use href="#i-download"/></svg> Télécharger mon CV</a>
+        <a class="btn" href="#contact"><svg class="i"><use href="#i-mail"/></svg> Me contacter</a>
+      </div>
+      <div class="social" data-r style="--d:.55s">
+        <a href="https://github.com/DoguyZENG" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/doguy-zeng-078879328" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:doguyzeng@gmail.com" aria-label="E-mail"><svg class="i"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <!-- PHOTO : pour la changer, remplacez assets/images/photo.jpg en gardant le même nom. Les trois badges flottants se modifient juste après. -->
+<div class="photo" data-r="r" style="--d:.3s">
+      <div class="img"><img src="assets/images/photo.jpg" alt="Portrait de Doguy ZENG KOUEREY" width="600" height="600" fetchpriority="high" decoding="async"></div>
+      <span class="chip c1"><svg class="i"><use href="#i-code"/></svg>Développement web</span>
+      <span class="chip c2"><svg class="i"><use href="#i-cap"/></svg>Ingénieur IAI</span>
+      <span class="chip c3"><svg class="i"><use href="#i-pin"/></svg>Libreville, Gabon</span>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES CLÉS : data-count indique la valeur finale du compteur animé -->
+<section class="stats" aria-label="Chiffres clés">
+  <div class="wrap">
+    <div class="stat" data-r><b data-count="3">0</b><span>stages réalisés</span></div>
+    <div class="stat" data-r style="--d:.1s"><b data-count="4">0</b><span>projets</span></div>
+    <div class="stat" data-r style="--d:.2s"><b data-count="7">0</b><span>langages maîtrisés</span></div>
+    <div class="stat" data-r style="--d:.3s"><b data-count="3">0</b><span>certifications</span></div>
+  </div>
+</section>
+
+<!-- SECTION À PROPOS : texte de présentation et quatre cartes de faits -->
+<section id="apropos" class="about">
+  <div class="wrap">
+    <h2 data-r><svg class="i"><use href="#i-user"/></svg>À propos</h2>
+    <p data-r>Actuellement étudiant en troisième année d’Ingénierie de Conception en Informatique à l’Institut Africain d’Informatique (IAI), je suis un jeune passionné par les nouvelles technologies, avec un intérêt particulier pour le développement web et logiciel. Curieux et désireux d’apprendre, j’aime explorer de nouvelles technologies, concevoir des applications et donner vie à des projets qui répondent à des besoins concrets.</p>
+    <p data-r>Le développement informatique représente pour moi bien plus qu’un domaine d’études : c’est une passion et un moyen de transformer des idées en solutions utiles. À travers mes projets et mes expériences, je cherche constamment à approfondir mes connaissances, à relever de nouveaux défis et à développer mes compétences.</p>
+    <p data-r>Si vous souhaitez en découvrir davantage sur mon parcours, mes compétences ou mes réalisations, je vous invite à explorer mon portfolio ou à télécharger mon CV. :)</p>
+    <div class="facts">
+      <div class="card fact" data-r><svg class="i"><use href="#i-monitor"/></svg><div><small>Spécialité</small><b>Support et gestion des systèmes numériques</b></div></div>
+      <div class="card fact" data-r style="--d:.1s"><svg class="i"><use href="#i-code"/></svg><div><small>Bases solides en</small><b>Développement web et logiciel</b></div></div>
+      <div class="card fact" data-r style="--d:.2s"><svg class="i"><use href="#i-bolt"/></svg><div><small>Qualités</small><b>Analytique, adaptable, motivé</b></div></div>
+      <div class="card fact" data-r style="--d:.3s"><svg class="i"><use href="#i-heart"/></svg><div><small>Centres d’intérêt</small><b>Veille informatique, lecture, football</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION PARCOURS : deux timelines (expériences à gauche, formation à droite). Pour ajouter un élément, copiez un bloc <li> complet. -->
+<section id="parcours" class="alt">
+  <div class="wrap">
+    <h2 data-r><svg class="i"><use href="#i-brief"/></svg>Parcours</h2>
+    <div class="cols">
+      <div data-r="l">
+        <div class="sub"><svg class="i"><use href="#i-brief"/></svg>Expériences</div>
+        <ol class="tl"><i class="fill"></i>
+          <li><time>Février – Avril 2025</time><h3>Stage pratique</h3><p>IMPACTVISION sarl, Libreville</p><ul><li>Développement et déploiement d’une application web dans le cadre d’un projet professionnel</li><li>Travail collaboratif en équipe sur un projet informatique</li></ul></li>
+          <li><time>Septembre – Décembre 2022</time><h3>Stage académique</h3><p>PMUG, Libreville</p><ul><li>Développement d’une application web de gestion des rapports des agents commerciaux</li><li>Gestion, maintenance et suivi des équipements informatiques</li><li>Assistance technique aux utilisateurs</li></ul></li>
+          <li><time>Juillet – Septembre 2022</time><h3>Stage pratique</h3><p>DRH Consulting, Libreville</p><ul><li>Animation de formations en bureautique</li></ul></li>
+        </ol>
+      </div>
+      <div data-r="r">
+        <div class="sub"><svg class="i"><use href="#i-cap"/></svg>Formation</div>
+        <ol class="tl"><i class="fill"></i>
+          <li><time>2024 – 2025</time><h3>3ᵉ année Ingénieur de Conception des Systèmes Informatiques</h3><p>Institut Africain d’Informatique, Libreville</p></li>
+          <li><time>2021 – 2022</time><h3>Diplôme de Programmeur</h3><p>Institut Africain d’Informatique, Libreville</p></li>
+          <li><time>2018 – 2019</time><h3>Baccalauréat général, série C</h3><p>Lycée et Collège Notre Dame de Quaben, Libreville</p></li>
+          <li><time>2015 – 2016</time><h3>Brevet d’études du premier cycle</h3><p>Lycée et Collège Notre Dame de Quaben, Libreville</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION COMPÉTENCES : les boutons filtrent les cartes selon leur attribut data-cat -->
+<section id="competences">
+  <div class="wrap">
+    <h2 data-r><svg class="i"><use href="#i-code"/></svg>Compétences</h2>
+    <div class="chips" data-filter="skills" data-r>
+      <button class="fb on" data-f="all">Tout</button><button class="fb" data-f="lang">Langages</button><button class="fb" data-f="fw">Frameworks</button><button class="fb" data-f="tools">Outils</button><button class="fb" data-f="design">Création</button><button class="fb" data-f="soft">Atouts et langues</button>
+    </div>
+    <!-- Cartes de compétences : data-cat doit correspondre à data-f du bouton de filtre -->
+<div class="skills" id="skills">
+      <div class="card" data-cat="lang" data-r><h3><svg class="i"><use href="#i-code"/></svg>Langages</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">C / C#</span><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">Kotlin</span></div></div>
+      <div class="card" data-cat="fw" data-r style="--d:.05s"><h3><svg class="i"><use href="#i-layers"/></svg>Frameworks</h3><div class="tags"><span class="tag">Bootstrap</span><span class="tag">Django</span><span class="tag">Laravel</span></div></div>
+      <div class="card" data-cat="tools" data-r style="--d:.1s"><h3><svg class="i"><use href="#i-wrench"/></svg>Outils de développement</h3><div class="tags"><span class="tag">Visual Studio Code</span><span class="tag">IntelliJ IDEA</span><span class="tag">Android Studio</span><span class="tag">Eclipse</span><span class="tag">Atom</span></div></div>
+      <div class="card" data-cat="tools" data-r style="--d:.15s"><h3><svg class="i"><use href="#i-branch"/></svg>Versionnage</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span></div></div>
+      <div class="card" data-cat="tools" data-r style="--d:.2s"><h3><svg class="i"><use href="#i-monitor"/></svg>Systèmes et bureautique</h3><div class="tags"><span class="tag">Windows</span><span class="tag">Linux (Ubuntu)</span><span class="tag">Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span></div></div>
+      <div class="card" data-cat="soft" data-r style="--d:.25s"><h3><svg class="i"><use href="#i-users"/></svg>Atouts</h3><div class="tags"><span class="tag">Sens de l’organisation</span><span class="tag">Esprit d’équipe</span><span class="tag">Adaptation</span><span class="tag">Communication orale et écrite</span></div></div>
+      <!-- Langues : data-w dans la jauge donne le niveau en pourcentage (80 = 80 %) -->
+<div class="card" data-cat="soft" data-r style="--d:.3s"><h3><svg class="i"><use href="#i-globe"/></svg>Langues</h3>
+        <div class="lang"><span>Français</span><span class="bar2" role="img" aria-label="Niveau 4 sur 5"><i data-w="80"></i></span></div>
+        <div class="lang"><span>Anglais</span><span class="bar2" role="img" aria-label="Niveau 2 sur 5"><i data-w="40"></i></span></div></div>
+      <!-- Création et multimédia : Canva, CapCut, VirtualDJ (jauges sans pourcentage affiché) -->
+<div class="card" data-cat="design" data-r style="--d:.3s"><h3><svg class="i"><use href="#i-palette"/></svg>Création et multimédia</h3>
+        <div class="lang"><span><svg class="i"><use href="#i-palette"/></svg> Canva</span><span class="bar2" role="img" aria-label="Canva, niveau 70 pour cent"><i data-w="70"></i></span></div>
+        <div class="lang"><span><svg class="i"><use href="#i-video"/></svg> CapCut</span><span class="bar2" role="img" aria-label="CapCut, niveau 60 pour cent"><i data-w="60"></i></span></div>
+        <div class="lang"><span><svg class="i"><use href="#i-music"/></svg> VirtualDJ</span><span class="bar2" role="img" aria-label="VirtualDJ, niveau 80 pour cent"><i data-w="80"></i></span></div></div>
+      <div class="card" data-cat="soft" data-r style="--d:.35s"><h3><svg class="i"><use href="#i-award"/></svg>Certifications</h3>
+        <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted)"><li>Introduction à l’analyse de données</li><li>Introduction à la cybersécurité</li><li>Introduction à l’IoT et à la transformation digitale</li></ul><small style="color:var(--muted)">Networking Academy, mars 2025</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION PROJETS : une carte <article> par projet, filtrable par catégorie (memoire, perso, stage) -->
+<section id="projets" class="alt">
+  <div class="wrap">
+    <h2 data-r><svg class="i"><use href="#i-layers"/></svg>Projets</h2>
+    <div class="chips" data-filter="projects" data-r>
+      <button class="fb on" data-f="all">Tous</button><button class="fb" data-f="memoire">Mémoire</button><button class="fb" data-f="perso">Personnel</button><button class="fb" data-f="stage">Stages</button>
+    </div>
+    <div class="projects" id="projects">
+      <article class="card proj" data-cat="memoire" data-r>
+        <h3><svg class="i"><use href="#i-db"/></svg>ERP pour le secteur événementiel</h3>
+        <span class="meta"><svg class="i"><use href="#i-cal"/></svg>OSS PRO GROUP · Mémoire de fin de cycle · 2025 – 2026</span>
+        <p>Conception et réalisation d’un ERP qui centralise la gestion des ressources humaines et matérielles d’entreprises événementielles.</p>
+        <div class="tags"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">MVC</span><span class="tag">UML (2TUP)</span></div>
+        <a href="#soutenance">Voir le mémoire <svg class="i"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card proj" data-cat="perso" data-r style="--d:.1s">
+        <h3><svg class="i"><use href="#i-dice"/></svg>Le Songo, jeu de société web</h3>
+        <span class="meta"><svg class="i"><use href="#i-cal"/></svg>Projet personnel · 2026</span>
+        <p>Adaptation web du jeu de société traditionnel Songo, jouable dans le navigateur.</p>
+        <div class="tags"><span class="tag">Jeu web</span><span class="tag">Projet personnel</span></div>
+        <a href="https://github.com/DoguyZENG" target="_blank" rel="noopener">Voir le code sur GitHub <svg class="i"><use href="#i-ext"/></svg></a>
+      </article>
+      <article class="card proj" data-cat="stage" data-r style="--d:.2s">
+        <h3><svg class="i"><use href="#i-brief"/></svg>Gestion des rapports commerciaux</h3>
+        <span class="meta"><svg class="i"><use href="#i-cal"/></svg>PMUG · Stage académique · 2022</span>
+        <p>Application web destinée à suivre et centraliser les rapports des agents commerciaux de l’entreprise.</p>
+        <div class="tags"><span class="tag">Application web</span><span class="tag">Gestion</span></div>
+      </article>
+      <article class="card proj" data-cat="stage" data-r style="--d:.3s">
+        <h3><svg class="i"><use href="#i-users"/></svg>Application web professionnelle</h3>
+        <span class="meta"><svg class="i"><use href="#i-cal"/></svg>IMPACTVISION sarl · Stage pratique · 2025</span>
+        <p>Développement et déploiement d’une application web en équipe, dans le cadre d’un projet professionnel.</p>
+        <div class="tags"><span class="tag">Application web</span><span class="tag">Travail d’équipe</span><span class="tag">Déploiement</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION MÉMOIRE ET SOUTENANCE : thème, problématique, encadrants, date et PDF à télécharger -->
+<section id="soutenance" class="sout">
+  <div class="wrap">
+    <h2 data-r><svg class="i"><use href="#i-book"/></svg>Mémoire et soutenance</h2>
+    <dl data-r>
+      <dt>Thème</dt><dd>Conception et réalisation d’un ERP dédié pour la gestion des ressources humaines et matérielles dans le secteur événementiel</dd>
+      <dt>Problématique</dt><dd>Comment concevoir et mettre en place un système ERP capable de centraliser et d’automatiser la gestion des ressources matérielles et humaines, tout en répondant aux exigences de flexibilité et de coordination propres au secteur événementiel ?</dd>
+      <dt>Résumé</dt><dd>L’étude analyse les besoins du secteur, modélise les processus métiers et développe une solution intégrée qui centralise l’information, automatise les tâches répétitives et améliore la coordination des équipes.</dd>
+      <dt>Méthode et outils</dt><dd>2TUP et UML pour la conception ; Laravel (architecture MVC) et MySQL pour la réalisation.</dd>
+      <dt>Superviseur</dt><dd>M. Donacien GUIFO, enseignant permanent à l’IAI</dd>
+      <dt>Maître de stage</dt><dd>M. OSSAVOU Victor Hourcq, CEO de OSS Pro</dd>
+      <dt>Établissement</dt><dd>Institut Africain d’Informatique (IAI), Libreville · Année académique 2025 – 2026</dd>
+      <!-- Quand la date sera connue, remplacez « À venir » par la date et l’heure -->
+<dt>Date de soutenance</dt><dd><span class="when"><svg class="i"><use href="#i-cal"/></svg>À venir</span></dd>
+      <dt>Document</dt><dd><!-- Mémoire : pour l'instant le bouton affiche seulement un message (voir js/main.js). Après la soutenance : placez le PDF dans assets/documents/ puis remplacez ce <button> par un lien : <a class="btn" href="assets/documents/NOM_DU_FICHIER.pdf" download>Télécharger le mémoire</a> -->
+      <button class="btn" type="button" id="memoire"><svg class="i"><use href="#i-download"/></svg>Télécharger le mémoire</button></dd>
+    </dl>
+  </div>
+</section>
+
+<!-- SECTION CONTACT : coordonnées à gauche, formulaire à droite -->
+<section id="contact">
+  <div class="wrap contact">
+    <div data-r="l">
+      <h2><svg class="i"><use href="#i-mail"/></svg>Contact</h2>
+      <p>Un stage, un projet ou une question ? Écrivez-moi.</p>
+      <ul class="clist">
+        <li><svg class="i"><use href="#i-mail"/></svg><a href="mailto:doguyzeng@gmail.com">doguyzeng@gmail.com</a><button type="button" id="copy"><svg class="i"><use href="#i-copy"/></svg>Copier</button></li>
+        <li><svg class="i"><use href="#i-phone"/></svg><a href="tel:+24174704378">+241 74 70 43 78</a></li>
+        <li><svg class="i"><use href="#i-github"/></svg><a href="https://github.com/DoguyZENG" target="_blank" rel="noopener">DoguyZENG</a></li>
+        <li><svg class="i"><use href="#i-linkedin"/></svg><a href="https://www.linkedin.com/in/doguy-zeng-078879328" target="_blank" rel="noopener">doguy-zeng-078879328</a></li>
+        <li><svg class="i"><use href="#i-pin"/></svg>Libreville, Gabon</li>
+      </ul>
+    </div>
+    <!-- Formulaire : à l’envoi, il ouvre la messagerie du visiteur avec le message prérempli (voir main.js) -->
+<form id="form" data-r="r">
+      <label>Votre nom<input name="nom" required autocomplete="name"></label>
+      <label>Votre e-mail<input name="mail" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="msg" required></textarea></label>
+      <button class="btn main" type="submit"><svg class="i"><use href="#i-send"/></svg>Envoyer le message</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- PIED DE PAGE : l’année se met à jour automatiquement -->
+<footer><div class="wrap"><span>© <span id="year">2026</span> ZENG KOUEREY Doguy Brahane</span><span>Étudiant à l’IAI, Libreville</span></div></footer>
+<!-- Bouton « retour en haut » : visible seulement après avoir défilé -->
+<button class="ibtn" id="top" type="button" aria-label="Retour en haut"><svg class="i"><use href="#i-up"/></svg></button>
+<!-- Petit message de confirmation (ex. « Adresse copiée ») -->
+<div id="toast" role="status"></div>
+
+<!-- JavaScript du site (« defer » : chargé après la page) -->
+<script src="js/main.js" defer></script>
+</body>
+</html>
