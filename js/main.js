@@ -79,17 +79,45 @@ $$('[data-filter]').forEach(function(bar){
 
 // MESSAGE DE CONFIRMATION : s’affiche 2 secondes puis disparaît
 var toast=$('#toast'),tt;
-function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2200)}
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3500)}
 // Bouton « Copier » : place l’adresse e-mail dans le presse-papiers
 $('#copy').addEventListener('click',function(){
   var m='doguyzeng@gmail.com';
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(function(){say('Adresse copiée')},function(){say(m)})}else{say(m)}
 });
-// FORMULAIRE : aucun serveur, ouvre la messagerie du visiteur avec le message prérempli (mailto)
+// FORMULAIRE DE CONTACT – deux modes :
+//  1) ENVOI DIRECT (recommandé) : collez votre clé gratuite Web3Forms dans WEB3FORMS_KEY ci-dessous.
+//     Le message arrive dans votre boîte e-mail sans que le visiteur ait besoin d'une application de messagerie.
+//     (Clé à créer sur https://web3forms.com : saisissez votre e-mail, vous recevez la clé par e-mail.
+//      Elle peut être publique : elle sert seulement d'alias à votre adresse.)
+//  2) MODE DE SECOURS (si la clé est vide) : ouvre la rédaction Gmail dans un nouvel onglet, message déjà rempli.
+//     C'est plus fiable que « mailto: », qui dépend d'une messagerie installée sur l'appareil.
+var WEB3FORMS_KEY='e4ac9f98-8b58-4655-9d4d-d657e6463e25';                 // <-- collez ici votre clé d'accès Web3Forms
+var MAIL_TO='doguyzeng@gmail.com';    // adresse qui reçoit les messages (mode de secours)
 $('#form').addEventListener('submit',function(e){
-  e.preventDefault();var f=e.target,
-  s=encodeURIComponent('Message depuis votre portfolio – '+f.nom.value),b=encodeURIComponent(f.msg.value+'\n\n'+f.nom.value+' ('+f.mail.value+')');
-  say('Ouverture de votre messagerie…');location.href='mailto:doguyzeng@gmail.com?subject='+s+'&body='+b;
+  e.preventDefault();
+  var f=e.target,nom=f.nom.value,mail=f.mail.value,msg=f.msg.value,
+      subject='Message depuis votre portfolio – '+nom,btn=$('button[type=submit]',f);
+  if(WEB3FORMS_KEY){
+    // Envoi direct par l'API Web3Forms
+    btn.disabled=true;say('Envoi en cours…');
+    fetch('https://api.web3forms.com/submit',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:subject,name:nom,email:mail,message:msg})})
+    .then(function(r){return r.json()})
+    .then(function(res){
+      if(res.success){say('Message envoyé, merci !');f.reset()}
+      else{say('Échec de l’envoi, réessayez ou écrivez-moi directement')}
+    })
+    .catch(function(){say('Connexion impossible, réessayez plus tard')})
+    .then(function(){btn.disabled=false});
+    return;
+  }
+  // Mode de secours : rédaction Gmail préremplie dans un nouvel onglet
+  var body=msg+'\n\n'+nom+' ('+mail+')';
+  var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL_TO)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  say('Ouverture de Gmail…');
+  if(!window.open(url,'_blank','noopener'))location.href=url;
 });
 // BOUTON MÉMOIRE : tant que le mémoire n'est pas publié, on affiche un message au lieu de télécharger
 $('#memoire').addEventListener('click',function(){say('Téléchargement disponible après la soutenance')});
